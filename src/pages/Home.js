@@ -1,285 +1,173 @@
-import React, { useState, useMemo, useRef, memo } from "react";
-import { ExternalLink, Download, Code, Cpu, Building, Award } from "lucide-react";
-import Aboutcard from "./about/AboutCard";
-import Techstack from "./about/Techstack";
-import Toolstack from "./about/Toolstack";
-import GithubStats from "./about/Github";
-import ProjectsCarousel from "../components/ProjectsCarousel";
-import AllProjectsModal from "../components/AllProjectsModal";
+import React, { lazy, Suspense } from "react";
+import { motion } from "framer-motion";
+import { Download, FileText } from "lucide-react";
+import { DiJavascript1, DiReact, DiMongodb, DiPython, DiGit } from "react-icons/di";
+import { SiFirebase, SiNextdotjs, SiPostgresql, SiLinux, SiPostman, SiHeroku, SiCanva } from "react-icons/si";
+import { FaRust } from "react-icons/fa";
+import { TbBrandTypescript } from "react-icons/tb";
+import { VscVscode } from "react-icons/vsc";
+import { IoLogoFigma } from "react-icons/io5";
+import ProjectList from "../components/ProjectList";
+import DevReel from "../components/DevReel";
 import { socialLinks, projects } from "../data";
 import resumePDF from "../assets/resume.pdf";
 
-// Memoize imported components to prevent re-renders
-const MemoizedAboutCard = memo(Aboutcard);
-const MemoizedTechstack = memo(Techstack);
-const MemoizedToolstack = memo(Toolstack);
-const MemoizedGithubStats = memo(GithubStats);
+const ChainScene = lazy(() => import("../components/ChainScene"));
+// Skip the 3D scene where WebGL is unavailable (old devices, jsdom tests).
+const hasWebGL = (() => {
+  try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; }
+})();
 
-const Home = ({ isProjectModalOpen, setIsProjectModalOpen }) => {
-  // const [selectedProject, setSelectedProject] = useState(null); // Local state removed
-  const scrollContainerRef = useRef(null);
+const stack = [
+  [DiReact, "React"], [SiNextdotjs, "Next.js"], [DiJavascript1, "JavaScript"], [TbBrandTypescript, "TypeScript"],
+  [FaRust, "Rust"], [DiPython, "Python"], [DiMongodb, "MongoDB"], [SiPostgresql, "PostgreSQL"],
+  [SiFirebase, "Firebase"], [DiGit, "Git"],
+];
+const tools = [
+  [SiLinux, "Linux"], [SiPostman, "Postman"], [SiHeroku, "Heroku"], [VscVscode, "VS Code"], [IoLogoFigma, "Figma"], [SiCanva, "Canva"],
+];
+const outsideWork = ["Competing in hackathons", "Mentoring and teaching", "Exploring blockchain tech", "Playing sports"];
+const wins = projects.filter((p) => /winner/i.test(p.name)).length;
 
-  // Refs for direct DOM manipulation (Performance Optimization)
-  const titleRef = useRef([]);
-  const glowRef = useRef(null);
-  const descriptionRef = useRef(null);
+const ease = [0.22, 1, 0.36, 1];
+// Masked line rise for the name.
+const Line = ({ children, delay }) => (
+  <span className="block overflow-hidden pb-[0.08em]">
+    <motion.span className="block" initial={{ y: "110%" }} animate={{ y: 0 }} transition={{ duration: 1, delay, ease }}>
+      {children}
+    </motion.span>
+  </span>
+);
+const fade = (delay) => ({ initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.8, delay, ease } });
 
-  // Role badges data
-  const roles = useMemo(() => [
-    { icon: Code, label: "Blockchain Engineer" },
-    { icon: Cpu, label: "Full Stack Architect" },
-    { icon: Building, label: "System Designer" },
-  ], []);
+const Chips = ({ items }) => (
+  <ul className="flex flex-wrap gap-2">
+    {items.map(([Icon, label]) => (
+      <li key={label} className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-sm text-fg transition-colors hover:border-accent hover:bg-accent/10">
+        <Icon className="text-accent" size={16} aria-hidden /> {label}
+      </li>
+    ))}
+  </ul>
+);
 
-  // Shooting stars data - memoized to prevent recreating on each render
-  const shootingStars = useMemo(() => [...Array(20)].map((_, i) => ({
-    id: i,
-    left: `${Math.random() * 100}%`,
-    top: `${Math.random() * 100}%`,
-    animationDelay: `${Math.random() * 5}s`,
-    animationDuration: `${Math.random() * 3 + 2}s`,
-  })), []);
+const Social = () => (
+  <div className="flex gap-2">
+    {socialLinks.map(({ icon: Icon, href, tooltip }) => (
+      <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={tooltip}
+        className="grid place-items-center w-11 h-11 rounded-full border border-line text-muted transition-all hover:text-ink hover:bg-fg hover:-translate-y-0.5">
+        <Icon size={18} />
+      </a>
+    ))}
+  </div>
+);
 
-  // Optimized Mouse Move Handler using requestAnimationFrame
-  const handleMouseMove = (e) => {
-    if (window.requestAnimationFrame) {
-      window.requestAnimationFrame(() => {
-        const { clientX, clientY } = e;
-        const moveX = (clientX - window.innerWidth / 2) / 25;
-        const moveY = (clientY - window.innerHeight / 2) / 25;
+const Home = () => (
+  <>
+    <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8 py-6">
+      <a href="#top" className="font-display text-lg font-bold text-fg">GP</a>
+      <nav className="flex gap-6 text-sm text-muted">
+        {["work", "about", "resume"].map((id) => (
+          <a key={id} href={`#${id}`} className="capitalize hover:text-fg transition-colors">{id}</a>
+        ))}
+      </nav>
+    </header>
 
-        if (titleRef.current && titleRef.current.length > 0) {
-          titleRef.current.forEach((layer, index) => {
-            if (layer) {
-              if (index === 3) {
-                // Keep the front layer completely fixed
-                layer.style.transform = 'none';
-                return;
-              }
-              // Back layers move more opposite to the mouse direction.
-              const distance = 5 - index;
-              const x = -(clientX - window.innerWidth / 2) / window.innerWidth * distance * 30;
-              const y = -(clientY - window.innerHeight / 2) / window.innerHeight * distance * 30;
-              layer.style.transform = `translate(${x}px, ${y}px) rotateX(${moveY * 0.5}deg) rotateY(${moveX * 0.5}deg)`;
-            }
-          });
-        }
-        if (glowRef.current) {
-          glowRef.current.style.transform = `translate(${moveX * 2}px, ${moveY * 2}px)`;
-        }
-        if (descriptionRef.current) {
-          descriptionRef.current.style.transform = `translateY(${moveY * 0.1}px)`;
-        }
-      });
-    }
-  };
-
-  return (
-    <main className="text-white overflow-x-hidden relative" onMouseMove={handleMouseMove}>
-
-      {/* GLOBAL BACKGROUND REMOVED - Using Particles + SolarSystem in App.js */}
-
-      {/* Hero Section */}
-      <section id="home" className="relative min-h-[90vh] flex items-center justify-center px-6 md:px-12 xl:px-24 py-16 overflow-hidden">
-        <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center text-center z-10">
-
-          {/* Title */}
-          <div className="relative mb-8 perspective-text group w-full flex justify-center items-center h-20 sm:h-28 md:h-36">
-            {[...Array(4)].map((_, i) => {
-              const isFront = i === 3;
-              return (
-                <h1
-                  key={i}
-                  ref={(el) => (titleRef.current[i] = el)}
-                  className={`absolute text-5xl sm:text-6xl md:text-8xl font-black tracking-tighter select-none transition-transform duration-700 ease-out ${
-                    isFront
-                      ? "text-transparent bg-clip-text bg-gradient-to-b from-white via-white to-gray-400 hover:scale-[1.02]"
-                      : "text-transparent"
-                  }`}
-                  style={{
-                    WebkitTextStroke: isFront ? "0px" : "1.5px rgba(6, 182, 212, 0.4)",
-                    zIndex: i,
-                    textShadow: isFront ? "0 0 30px rgba(255,255,255,0.1)" : "none",
-                  }}
-                >
-                  GOKUL PRIYAN
-                </h1>
-              );
-            })}
-            <div
-              ref={glowRef}
-              className="absolute -inset-10 bg-gradient-to-r from-cyan-500/0 via-cyan-500/10 to-blue-500/0 blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"
-            />
+    <main id="top">
+      {/* Hero */}
+      <section className="relative mx-auto grid min-h-[calc(100svh-88px)] max-w-7xl items-center px-4 sm:px-8 pb-16 md:grid-cols-[1.1fr_1fr]">
+        {hasWebGL && (
+          <div className="absolute inset-0 opacity-40 md:opacity-100 md:left-[45%]" aria-hidden>
+            <Suspense fallback={null}><ChainScene projects={projects} /></Suspense>
           </div>
-
-          {/* Description */}
-          <p
-            ref={descriptionRef}
-            className="text-lg md:text-xl text-gray-400 max-w-2xl leading-relaxed mb-10 tracking-wide transition-transform duration-75 ease-out"
-          >
-            Constructing <span className="text-cyan-200 font-medium glow-text">decentralized realities</span> &
-            <span className="text-sky-200 font-medium glow-text"> intelligent interfaces</span>.
-          </p>
-
-          {/* Role Badges */}
-          <div className="flex flex-wrap justify-center gap-3 mb-10">
-            {roles.map(({ icon: Icon, label }) => (
-              <span
-                key={label}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-900/40 border border-cyan-500/20 backdrop-blur-md text-sm md:text-base hover:border-cyan-400/50 hover:bg-slate-800/60 transition-all cursor-default group"
-              >
-                <Icon size={16} className="text-sky-400 group-hover:text-cyan-300 transition-colors" />
-                <span className="font-medium text-cyan-100/80 group-hover:text-cyan-100 transition-colors">{label}</span>
-              </span>
-            ))}
-          </div>
-
-          {/* Social & CTA */}
-          <div className="flex flex-col sm:flex-row items-center gap-5">
-            <div className="flex items-center gap-4 px-6 py-3 rounded-2xl bg-slate-900/30 border border-cyan-500/10 backdrop-blur-sm">
-              {socialLinks.map(({ icon: Icon, href, tooltip }) => (
-                <a
-                  key={href}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={tooltip}
-                  className="p-2 rounded-lg hover:bg-white/5 text-gray-400 hover:text-cyan-300 transition-all hover:scale-110"
-                >
-                  <Icon size={24} />
-                </a>
-              ))}
-            </div>
-
-            <div className="h-8 w-px bg-cyan-800/30 hidden sm:block" />
-
-            <a
-              href="#projects"
-              className="group relative px-8 py-3 rounded-xl font-bold text-sm overflow-hidden bg-cyan-500 text-white shadow-[0_0_20px_-5px_rgba(6,182,212,0.5)] transition-all hover:shadow-[0_0_30px_-5px_rgba(6,182,212,0.7)] hover:scale-105"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500" />
-              <span className="relative flex items-center gap-2">
-                Explore Work <Award size={16} />
-              </span>
+        )}
+        <div className="relative z-10">
+          <h1 className="font-display font-extrabold leading-[0.9] tracking-tight text-fg text-[clamp(3.5rem,12vw,9.5rem)]">
+            <Line delay={0.1}>Gokul</Line>
+            <Line delay={0.22}><span className="bg-brand bg-clip-text text-transparent">Priyan</span></Line>
+          </h1>
+          <motion.p {...fade(0.6)} className="mt-8 max-w-md text-lg md:text-xl leading-relaxed text-muted">
+            Blockchain and full-stack developer. I build decentralized apps, developer tools and interfaces that people actually use.
+          </motion.p>
+          <motion.div {...fade(0.8)} className="mt-10 flex flex-wrap items-center gap-4">
+            <a href="#work" className="rounded-full px-7 py-3.5 font-semibold bg-brand text-white shadow-[0_10px_30px_-10px_rgba(180,77,255,0.8)] transition-all hover:brightness-110 hover:-translate-y-0.5">
+              See my work
             </a>
-          </div>
+            <a href={resumePDF} download className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 font-semibold text-fg transition-colors hover:border-fg">
+              <Download size={18} /> Download resume
+            </a>
+            <Social />
+          </motion.div>
+          <motion.p {...fade(1)} className="mt-14 text-sm text-muted">
+            {projects.length} projects shipped, {wins} hackathon wins. Each block in the chain is one of them.
+          </motion.p>
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="relative px-6 md:px-12 xl:px-24 py-16">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute top-10 left-0 w-72 h-72 rounded-full bg-gradient-to-tr from-cyan-600/15 via-sky-500/10 to-blue-500/10 blur-3xl" />
-        </div>
-
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-sky-300 via-cyan-200 to-blue-200 mb-8">
-            About Me
-          </h2>
-
-          <div className="space-y-8">
-            <MemoizedAboutCard />
-
-            {/* Tech Stack and Tools */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <div className="rounded-2xl border border-cyan-600/30 bg-gradient-to-br from-slate-900/40 via-slate-800/25 to-cyan-900/15 backdrop-blur-xl p-6">
-                <h3 className="text-xl md:text-2xl font-semibold text-cyan-200 mb-4 text-center">Tech Stack</h3>
-                <MemoizedTechstack />
-              </div>
-
-              <div className="rounded-2xl border border-cyan-600/30 bg-gradient-to-br from-slate-900/40 via-slate-800/25 to-cyan-900/15 backdrop-blur-xl p-6">
-                <h3 className="text-xl md:text-2xl font-semibold text-cyan-200 mb-4 text-center">Tools</h3>
-                <MemoizedToolstack />
-              </div>
-            </div>
-
-            <div>
-              <h3 className="text-xl md:text-2xl font-semibold text-cyan-200 mb-4">GitHub Stats</h3>
-              <MemoizedGithubStats />
-            </div>
-          </div>
-        </div>
+      {/* How I ship */}
+      <section className="mx-auto max-w-7xl px-4 sm:px-8 py-24">
+        <h2 className="font-display text-4xl md:text-6xl font-bold text-fg mb-4">How a project ships</h2>
+        <p className="max-w-xl text-lg text-muted mb-12">Write the contract, compile it, deploy it, watch it land on-chain. Most of my weeks look like this.</p>
+        <DevReel />
       </section>
 
-      {/* Projects Section */}
-      <section id="projects" className="relative px-6 md:px-12 xl:px-24 py-16">
-        <div className="pointer-events-none absolute inset-0 -z-10">
-          <div className="absolute top-10 right-0 w-72 h-72 rounded-full bg-gradient-to-tr from-cyan-600/15 via-sky-500/10 to-blue-500/10 blur-3xl" />
-        </div>
+      {/* Work */}
+      <section id="work" className="mx-auto max-w-7xl px-4 sm:px-8 py-24">
+        <h2 className="font-display text-4xl md:text-6xl font-bold text-fg mb-12">Selected work</h2>
+        <ProjectList projects={projects} />
+      </section>
 
-        <div className="max-w-7xl mx-auto">
-          <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-sky-300 via-cyan-200 to-blue-200 mb-4">
-            Projects
-          </h2>
-          <p className="text-sm md:text-base text-gray-300 mb-8">
-            Decentralized protocols & AI‑assisted platforms
+      {/* About */}
+      <section id="about" className="mx-auto max-w-7xl px-4 sm:px-8 py-24 grid gap-16 md:grid-cols-2">
+        <div>
+          <h2 className="font-display text-4xl md:text-6xl font-bold text-fg mb-8">About</h2>
+          <p className="max-w-[60ch] text-lg leading-relaxed text-muted">
+            I'm Gokul Priyan S. I like shaping resilient, scalable products across web3 and full-stack, and making them feel simple to the people who use them.
           </p>
-
-          <ProjectsCarousel projects={projects} scrollContainerRef={scrollContainerRef} />
-
-          <div className="flex justify-center mt-6">
-            <button
-              onClick={() => setIsProjectModalOpen(true)}
-              className="px-6 py-2.5 rounded-lg font-semibold text-sm bg-gradient-to-r from-cyan-600 via-sky-500 to-blue-500 text-white shadow-lg transition-all"
-            >
-              View All Projects
-            </button>
+          <p className="mt-6 text-muted">Outside of work: {outsideWork.join(", ").toLowerCase()}.</p>
+          <blockquote className="mt-10 font-display text-2xl text-fg">"Live and let live."</blockquote>
+        </div>
+        <div className="space-y-10 md:pt-24">
+          <div>
+            <h3 className="mb-4 font-semibold text-fg">Languages and frameworks</h3>
+            <Chips items={stack} />
+          </div>
+          <div>
+            <h3 className="mb-4 font-semibold text-fg">Tools</h3>
+            <Chips items={tools} />
           </div>
         </div>
+        <a href="https://github.com/0xgokkull" target="_blank" rel="noopener noreferrer" className="md:col-span-2 block rounded-2xl border border-line bg-panel p-4 transition-colors hover:border-accent">
+          <img
+            src="https://github-readme-activity-graph.vercel.app/graph?username=0xgokkull&bg_color=14133A&color=A5A3D6&line=B44DFF&point=FF4FB8&area=true&hide_border=true&hide_title=true"
+            alt="GitHub contribution activity for 0xgokkull"
+            loading="lazy"
+            className="w-full"
+          />
+        </a>
       </section>
 
-      {/* All Projects Modal */}
-      {isProjectModalOpen && (
-        <AllProjectsModal projects={projects} onClose={() => setIsProjectModalOpen(false)} />
-      )}
-
-      {/* Resume Section */}
-      <section id="resume" className="relative px-6 md:px-12 xl:px-24 py-16">
-        <div className="max-w-5xl mx-auto">
-          <div className="rounded-2xl border border-cyan-600/30 bg-gradient-to-br from-slate-900/50 via-slate-800/30 to-cyan-900/15 backdrop-blur-xl shadow-[0_0_40px_-15px_rgba(56,189,248,0.45)] p-6 md:p-8">
-            <h2 className="text-3xl md:text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-sky-300 via-cyan-200 to-blue-200 mb-4 text-center">
-              Resume
-            </h2>
-            <div className="flex flex-wrap justify-center gap-3 mb-6">
-              <a
-                href={resumePDF}
-                download
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-lg font-medium text-sm bg-gradient-to-r from-cyan-600 via-sky-500 to-blue-500 text-white shadow-lg transition-all"
-              >
-                <Download size={16} />
-                Download
-              </a>
-              <a
-                href={resumePDF}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2 rounded-lg font-medium text-sm border border-cyan-500/40 hover:border-sky-400/70 bg-slate-900/30 hover:bg-slate-800/40 text-cyan-100 transition-all"
-              >
-                <ExternalLink size={16} />
-                Open PDF
-              </a>
-            </div>
-
-            <div className="hidden md:block h-[70vh] rounded-xl border border-cyan-600/30 bg-slate-900/30 overflow-hidden">
-              <object data={resumePDF} type="application/pdf" className="w-full h-full">
-                <div className="flex flex-col items-center justify-center h-full p-8 text-center text-gray-300">
-                  <p className="mb-4">PDF preview not supported in this browser.</p>
-                  <a
-                    href={resumePDF}
-                    download
-                    className="inline-flex items-center gap-2 px-5 py-2 rounded-lg font-medium text-sm bg-gradient-to-r from-cyan-600 via-sky-500 to-blue-500 text-white"
-                  >
-                    <Download size={16} />
-                    Download Resume
-                  </a>
-                </div>
-              </object>
-            </div>
-          </div>
+      {/* Resume / contact */}
+      <section id="resume" className="mx-auto max-w-7xl px-4 sm:px-8 py-32">
+        <h2 className="font-display font-extrabold leading-[0.95] text-fg text-[clamp(2.5rem,8vw,6.5rem)] max-w-5xl">
+          Have something to build?
+        </h2>
+        <p className="mt-6 max-w-lg text-lg text-muted">My resume has the full picture. The fastest way to reach me is on LinkedIn or X.</p>
+        <div className="mt-10 flex flex-wrap items-center gap-4">
+          <a href={resumePDF} download className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold bg-brand text-white shadow-[0_10px_30px_-10px_rgba(180,77,255,0.8)] transition-all hover:brightness-110 hover:-translate-y-0.5">
+            <Download size={18} /> Download resume
+          </a>
+          <a href={resumePDF} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 font-semibold text-fg transition-colors hover:border-fg">
+            <FileText size={18} /> Open in browser
+          </a>
+          <Social />
         </div>
       </section>
     </main>
-  );
-};
+
+    <footer className="mx-auto max-w-7xl px-4 sm:px-8 py-8 border-t border-line text-sm text-muted">
+      © {new Date().getFullYear()} Gokul Priyan S
+    </footer>
+  </>
+);
 
 export default Home;

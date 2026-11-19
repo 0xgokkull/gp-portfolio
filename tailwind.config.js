@@ -2,34 +2,23 @@ module.exports = {
   content: ["./index.html", "./src/**/*.{js,jsx,ts,tsx}"],
   theme: {
     extend: {
-      animation: {
-        slideIn: "slideIn 1s ease-out",
-        gradientShift: 'gradientShift 6s ease infinite',
-        neonPulse: 'neonPulse 3s ease-in-out infinite',
-        floatSlow: 'floatSlow 8s ease-in-out infinite',
-        wiggle: 'wiggle 4s ease-in-out infinite',
+      colors: {
+        ink: "#0a0a1f",
+        panel: "#14133a",
+        line: "#2a2860",
+        fg: "#f5f3ff",
+        muted: "#a5a3d6",
+        accent: "#5b6cff",
+        purple: "#b44dff",
+        hot: "#ff4fb8",
       },
-      keyframes: {
-        slideIn: {
-          "0%": { opacity: 0, transform: "translateY(50px)" },
-          "100%": { opacity: 1, transform: "translateY(0)" },
-        },
-        gradientShift: {
-          '0%,100%': { backgroundPosition: '0% 50%' },
-          '50%': { backgroundPosition: '100% 50%' }
-        },
-        neonPulse: {
-          '0%,100%': { filter: 'drop-shadow(0 0 4px #0ea5e9) drop-shadow(0 0 12px #38bdf8)' }, // cyan-600 & sky-400
-          '50%': { filter: 'drop-shadow(0 0 8px #38bdf8) drop-shadow(0 0 24px #0ea5e9)' }
-        },
-        floatSlow: {
-          '0%,100%': { transform: 'translateY(-4px)' },
-          '50%': { transform: 'translateY(6px)' }
-        },
-        wiggle: {
-          '0%,100%': { transform: 'rotate(-1deg)' },
-          '50%': { transform: 'rotate(1deg)' }
-        }
+      backgroundImage: {
+        brand: "linear-gradient(100deg, #5b6cff, #b44dff 55%, #ff4fb8)",
+      },
+      fontFamily: {
+        display: ["Unbounded", "sans-serif"],
+        body: ["Manrope", "sans-serif"],
+        mono: ["JetBrains Mono", "monospace"],
       },
     },
   },

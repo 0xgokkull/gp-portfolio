@@ -1,92 +1,47 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-#tsparticles {
-  position: fixed !important;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
-  color: #e4e4e7;
-  background-color: #21253d;
   margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+  font-family: 'Manrope', sans-serif;
+  background: #0a0a1f;
+  color: #f5f3ff;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 20px;
+/* Dusk glow: blue top-right, magenta low-left, purple at the bottom */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55vw 55vw at 85% 5%, rgba(91, 108, 255, 0.28), transparent 60%),
+    radial-gradient(45vw 45vw at 5% 60%, rgba(255, 79, 184, 0.16), transparent 60%),
+    radial-gradient(60vw 40vw at 50% 110%, rgba(180, 77, 255, 0.16), transparent 60%);
+  pointer-events: none;
 }
 
-/* Custom scrollbar for horizontal projects scroll */
-.scrollbar-custom {
-  scrollbar-width: thin;
-  scrollbar-color: rgba(8, 145, 178, 0.6) rgba(26, 29, 46, 0.3);
+:focus-visible {
+  outline: 2px solid #ff4fb8;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-.scrollbar-custom::-webkit-scrollbar {
-  height: 8px;
-}
-
-.scrollbar-custom::-webkit-scrollbar-track {
-  background: rgba(26, 29, 46, 0.3);
-  border-radius: 10px;
-}
-
-.scrollbar-custom::-webkit-scrollbar-thumb {
-  background: linear-gradient(90deg, #0891b2, #0284c7);
-  border-radius: 10px;
-}
-
-.scrollbar-custom::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(90deg, #06b6d4, #0ea5e9);
-}
-
-/* Main scrollbar styling */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #1a1d2e;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #0891b2, #0284c7);
-  border-radius: 5px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, #06b6d4, #0ea5e9);
-}
-
-/* Selection styling */
 ::selection {
-  background-color: rgba(56, 189, 248, 0.3);
-  color: #e0f2fe;
+  background: #b44dff;
+  color: #fff;
 }
 
-/* Prevent text selection on decorative elements */
-.select-none {
-  user-select: none;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-}
-
-/* Line clamp utility */
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
 }
