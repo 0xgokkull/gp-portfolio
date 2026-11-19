@@ -1,4 +1,4 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Download, FileText } from "lucide-react";
 import { DiJavascript1, DiReact, DiMongodb, DiPython, DiGit } from "react-icons/di";
@@ -13,6 +13,7 @@ import { socialLinks, projects } from "../data";
 import resumePDF from "../assets/resume.pdf";
 
 const ChainScene = lazy(() => import("../components/ChainScene"));
+const SilkBackground = lazy(() => import("../components/SilkBackground"));
 // Skip the 3D scene where WebGL is unavailable (old devices, jsdom tests).
 const hasWebGL = (() => {
   try { return !!document.createElement("canvas").getContext("webgl2"); } catch { return false; }
@@ -43,7 +44,7 @@ const fade = (delay) => ({ initial: { opacity: 0, y: 16 }, animate: { opacity: 1
 const Chips = ({ items }) => (
   <ul className="flex flex-wrap gap-2">
     {items.map(([Icon, label]) => (
-      <li key={label} className="inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-1.5 text-sm text-fg transition-colors hover:border-accent hover:bg-accent/10">
+      <li key={label} className="inline-flex items-center gap-2 rounded-full border border-line bg-white/75 backdrop-blur px-3.5 py-1.5 text-sm text-fg transition-colors hover:border-accent hover:bg-accent/10">
         <Icon className="text-accent" size={16} aria-hidden /> {label}
       </li>
     ))}
@@ -54,15 +55,31 @@ const Social = () => (
   <div className="flex gap-2">
     {socialLinks.map(({ icon: Icon, href, tooltip }) => (
       <a key={href} href={href} target="_blank" rel="noopener noreferrer" aria-label={tooltip}
-        className="grid place-items-center w-11 h-11 rounded-full border border-line text-muted transition-all hover:text-ink hover:bg-fg hover:-translate-y-0.5">
+        className="grid place-items-center w-11 h-11 rounded-full border border-line bg-white/75 backdrop-blur text-muted transition-all hover:text-ink hover:bg-fg hover:-translate-y-0.5">
         <Icon size={18} />
       </a>
     ))}
   </div>
 );
 
-const Home = () => (
+// Feed the cursor position to CSS so the dot-grid spotlight follows it.
+const useCursorVars = () => useEffect(() => {
+  const root = document.documentElement.style;
+  const onMove = (e) => { root.setProperty("--mx", `${e.clientX}px`); root.setProperty("--my", `${e.clientY}px`); };
+  window.addEventListener("pointermove", onMove, { passive: true });
+  return () => window.removeEventListener("pointermove", onMove);
+}, []);
+
+const Home = () => {
+  useCursorVars();
+  return (
   <>
+    {hasWebGL && (
+      <div className="pointer-events-none fixed inset-0 -z-20" aria-hidden>
+        <Suspense fallback={null}><SilkBackground /></Suspense>
+      </div>
+    )}
+    <div className="spotlight-grid pointer-events-none fixed inset-0 -z-10" aria-hidden />
     <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-8 py-6">
       <a href="#top" className="font-display text-lg font-bold text-fg">GP</a>
       <nav className="flex gap-6 text-sm text-muted">
@@ -89,10 +106,10 @@ const Home = () => (
             Blockchain and full-stack developer. I build decentralized apps, developer tools and interfaces that people actually use.
           </motion.p>
           <motion.div {...fade(0.8)} className="mt-10 flex flex-wrap items-center gap-4">
-            <a href="#work" className="rounded-full px-7 py-3.5 font-semibold bg-brand text-white shadow-[0_10px_30px_-10px_rgba(180,77,255,0.8)] transition-all hover:brightness-110 hover:-translate-y-0.5">
+            <a href="#work" className="rounded-full px-7 py-3.5 font-semibold bg-fg text-white shadow-[0_12px_30px_-12px_rgba(10,26,63,0.55)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-10px_rgba(212,160,23,0.75)] hover:ring-2 hover:ring-gold">
               See my work
             </a>
-            <a href={resumePDF} download className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 font-semibold text-fg transition-colors hover:border-fg">
+            <a href={resumePDF} download className="inline-flex items-center gap-2 rounded-full border border-line bg-white/75 backdrop-blur px-6 py-3.5 font-semibold text-fg transition-colors hover:border-fg">
               <Download size={18} /> Download resume
             </a>
             <Social />
@@ -138,7 +155,7 @@ const Home = () => (
         </div>
         <a href="https://github.com/0xgokkull" target="_blank" rel="noopener noreferrer" className="md:col-span-2 block rounded-2xl border border-line bg-panel p-4 transition-colors hover:border-accent">
           <img
-            src="https://github-readme-activity-graph.vercel.app/graph?username=0xgokkull&bg_color=14133A&color=A5A3D6&line=B44DFF&point=FF4FB8&area=true&hide_border=true&hide_title=true"
+            src="https://github-readme-activity-graph.vercel.app/graph?username=0xgokkull&bg_color=F4F6FB&color=4A5878&line=1E3A8A&point=D4A017&area=true&hide_border=true&hide_title=true"
             alt="GitHub contribution activity for 0xgokkull"
             loading="lazy"
             className="w-full"
@@ -153,10 +170,10 @@ const Home = () => (
         </h2>
         <p className="mt-6 max-w-lg text-lg text-muted">My resume has the full picture. The fastest way to reach me is on LinkedIn or X.</p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <a href={resumePDF} download className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold bg-brand text-white shadow-[0_10px_30px_-10px_rgba(180,77,255,0.8)] transition-all hover:brightness-110 hover:-translate-y-0.5">
+          <a href={resumePDF} download className="inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold bg-fg text-white shadow-[0_12px_30px_-12px_rgba(10,26,63,0.55)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-10px_rgba(212,160,23,0.75)] hover:ring-2 hover:ring-gold">
             <Download size={18} /> Download resume
           </a>
-          <a href={resumePDF} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line px-6 py-3.5 font-semibold text-fg transition-colors hover:border-fg">
+          <a href={resumePDF} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full border border-line bg-white/75 backdrop-blur px-6 py-3.5 font-semibold text-fg transition-colors hover:border-fg">
             <FileText size={18} /> Open in browser
           </a>
           <Social />
@@ -168,6 +185,7 @@ const Home = () => (
       © {new Date().getFullYear()} Gokul Priyan S
     </footer>
   </>
-);
+  );
+};
 
 export default Home;

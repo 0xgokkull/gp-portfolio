@@ -53,19 +53,19 @@ const Highlight = ({ line }) => {
     const parts = [];
     line.replace(TOKEN, (m, comment, str, num, word) => {
         let cls = "text-fg";
-        if (comment) cls = "text-muted/70 italic";
-        else if (str) cls = "text-hot";
-        else if (num) cls = "text-hot";
-        else if (word && KEYWORDS.test(word)) cls = "text-purple";
-        else if (word && /^[A-Z]/.test(word)) cls = "text-[#8fa0ff]";
-        else if (word && /^(msg|block)$/.test(word)) cls = "text-pink-300";
+        if (comment) cls = "text-muted italic";
+        else if (str) cls = "text-[#8a5a00]";
+        else if (num) cls = "text-[#8a5a00]";
+        else if (word && KEYWORDS.test(word)) cls = "text-accent font-semibold";
+        else if (word && /^[A-Z]/.test(word)) cls = "text-[#b45309]";
+        else if (word && /^(msg|block)$/.test(word)) cls = "text-[#9a3412]";
         parts.push(<span key={parts.length} className={cls}>{m}</span>);
         return m;
     });
     return parts;
 };
 
-const Caret = () => <span className="inline-block w-[0.55em] h-[1.1em] -mb-[0.2em] bg-hot animate-pulse" />;
+const Caret = () => <span className="inline-block w-[0.55em] h-[1.1em] -mb-[0.2em] bg-gold animate-pulse" />;
 
 const DevReel = () => {
     const ref = useRef(null);
@@ -86,7 +86,7 @@ const DevReel = () => {
     return (
         <div ref={ref} className="grid gap-5 lg:grid-cols-[1fr_260px]">
             {/* Editor + terminal */}
-            <div className="overflow-hidden rounded-2xl border border-line bg-[#07071a] shadow-[0_40px_80px_-30px_rgba(91,108,255,0.6)]">
+            <div className="overflow-hidden rounded-2xl border border-line bg-white shadow-[0_40px_80px_-30px_rgba(10,26,63,0.35)]">
                 <div className="flex items-center gap-2 border-b border-line px-4 py-3">
                     <span className="h-3 w-3 rounded-full bg-[#ff5f57]" />
                     <span className="h-3 w-3 rounded-full bg-[#febc2e]" />
@@ -102,11 +102,11 @@ const DevReel = () => {
                         </div>
                     ))}
                 </pre>
-                <div className="border-t border-line bg-black/30">
-                    <div className="px-5 pt-3 text-xs text-muted">Terminal</div>
+                <div className="bg-fg">
+                    <div className="px-5 pt-3 text-xs text-[#9fb0d6]">Terminal</div>
                     <pre className="h-[150px] overflow-hidden px-5 py-3 font-mono text-[12px] sm:text-[13px] leading-[1.8]">
                         {f.term.split("\n").map((line, i, all) => (
-                            <div key={i} className={line.startsWith("✔") ? "text-[#7ee7c7]" : line.startsWith("$") ? "text-fg" : "text-muted"}>
+                            <div key={i} className={line.startsWith("✔") ? "text-hot" : line.startsWith("$") ? "text-white" : "text-[#9fb0d6]"}>
                                 {line}{i === all.length - 1 && typingTerm && <Caret />}
                             </div>
                         ))}
@@ -118,7 +118,7 @@ const DevReel = () => {
             <div className="flex flex-row lg:flex-col justify-end gap-3 rounded-2xl border border-line bg-panel p-5 overflow-hidden">
                 <div className="hidden lg:block mb-auto text-sm text-muted">Sepolia testnet</div>
                 {[6214090, 6214091, 6214092].map((b) => (
-                    <div key={b} className="flex-1 lg:flex-none rounded-xl border border-line bg-ink/60 px-4 py-3">
+                    <div key={b} className="flex-1 lg:flex-none rounded-xl border border-line bg-white px-4 py-3">
                         <div className="text-xs text-muted">Block</div>
                         <div className="font-mono text-sm text-fg">#{b.toLocaleString()}</div>
                     </div>
@@ -131,7 +131,7 @@ const DevReel = () => {
                             animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
                             exit={{ opacity: 0, scale: 0.9 }}
                             transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                            className="flex-1 lg:flex-none rounded-xl bg-brand px-4 py-3 text-white shadow-[0_0_40px_-5px_rgba(255,79,184,0.7)]"
+                            className="flex-1 lg:flex-none rounded-xl bg-hot px-4 py-3 text-fg shadow-[0_0_40px_-5px_rgba(212,160,23,0.8)]"
                         >
                             <div className="text-xs font-semibold">Your contract</div>
                             <div className="font-mono text-sm font-bold">#6,214,093</div>

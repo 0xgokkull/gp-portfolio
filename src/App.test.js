@@ -26,3 +26,4 @@ test("coverflow wraps to the shortest side", () => {
   expect(ringOffset(21, 0, 22)).toBe(-1);
   expect(ringOffset(1, 21, 22)).toBe(2);
 });
+

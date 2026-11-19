@@ -21,7 +21,7 @@ const FILTERS = [["all", "All"], ["hackathon", "Hackathons"], ["client", "Client
 const VISIBLE = 2; // cards shown on each side of the active one
 
 const Tag = ({ tag }) => tag && (
-    <span className={`rounded-full px-3 py-1 text-xs font-bold ${tag === "Winner" ? "bg-hot text-white" : "border border-line text-fg"}`}>{tag}</span>
+    <span className={`rounded-full px-3 py-1 text-xs font-bold ${tag === "Winner" ? "bg-hot text-fg" : "border border-line text-fg"}`}>{tag}</span>
 );
 
 const ProjectList = ({ projects }) => {
@@ -101,7 +101,7 @@ const ProjectList = ({ projects }) => {
                                 if (panned.current || !isActive) e.preventDefault();
                                 if (!panned.current && !isActive) go(d);
                             }}
-                            className="group absolute left-1/2 top-0 h-full aspect-[16/10] max-w-[86vw] overflow-hidden rounded-2xl border border-white/10 bg-panel"
+                            className="group absolute left-1/2 top-0 h-full aspect-[16/10] max-w-[86vw] overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_30px_60px_-30px_rgba(10,26,63,0.45)]"
                             initial={false}
                             animate={{
                                 x: `${-50 + c * 56}%`,
@@ -109,7 +109,7 @@ const ProjectList = ({ projects }) => {
                                 rotateY: c * -32,
                                 scale: isActive ? 1 : 0.86,
                                 opacity: far ? 0 : 1 - Math.abs(c) * 0.28,
-                                filter: isActive ? "brightness(1)" : "brightness(0.55)",
+                                filter: isActive ? "brightness(1)" : "brightness(0.8) saturate(0.7)",
                             }}
                             transition={{ type: "spring", stiffness: 140, damping: 22, mass: 0.9 }}
                             style={{ zIndex: 10 - Math.abs(c), pointerEvents: far ? "none" : "auto", transformStyle: "preserve-3d" }}
@@ -148,16 +148,16 @@ const ProjectList = ({ projects }) => {
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <button onClick={() => go(-1)} aria-label="Previous project" className="grid h-12 w-12 place-items-center rounded-full border border-line text-fg transition-colors hover:bg-fg hover:text-ink">
+                    <button onClick={() => go(-1)} aria-label="Previous project" className="grid h-12 w-12 place-items-center rounded-full border border-line bg-white/75 backdrop-blur text-fg transition-colors hover:bg-fg hover:text-ink">
                         <ChevronLeft size={20} />
                     </button>
                     <span className="w-16 text-center font-mono text-sm text-muted tabular-nums" aria-live="polite">
                         {String(active + 1).padStart(2, "0")} / {String(n).padStart(2, "0")}
                     </span>
-                    <button onClick={() => go(1)} aria-label="Next project" className="grid h-12 w-12 place-items-center rounded-full border border-line text-fg transition-colors hover:bg-fg hover:text-ink">
+                    <button onClick={() => go(1)} aria-label="Next project" className="grid h-12 w-12 place-items-center rounded-full border border-line bg-white/75 backdrop-blur text-fg transition-colors hover:bg-fg hover:text-ink">
                         <ChevronRight size={20} />
                     </button>
-                    <a href={current.link} target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold bg-brand text-white shadow-[0_10px_30px_-10px_rgba(180,77,255,0.8)] transition-all hover:brightness-110 hover:-translate-y-0.5">
+                    <a href={current.link} target="_blank" rel="noopener noreferrer" className="ml-2 inline-flex items-center gap-2 rounded-full px-6 py-3 font-semibold bg-fg text-white shadow-[0_12px_30px_-12px_rgba(10,26,63,0.55)] transition-all hover:-translate-y-0.5 hover:shadow-[0_14px_34px_-10px_rgba(212,160,23,0.75)] hover:ring-2 hover:ring-gold">
                         Open project <ArrowUpRight size={18} />
                     </a>
                 </div>

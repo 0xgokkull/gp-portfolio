@@ -4,10 +4,10 @@ import { RoundedBox, Edges, Line } from "@react-three/drei";
 import { useReducedMotion } from "framer-motion";
 import * as THREE from "three";
 
-const ACCENT = "#5b6cff";
-const HOT = "#ff4fb8";
+const ACCENT = "#1e3a8a";
+const HOT = "#e8b23a";
 
-// One block per project laid along a helix; winners glow magenta.
+// One block per project laid along a helix; winners glow gold.
 const Chain = ({ projects }) => {
     const reduce = useReducedMotion();
     const rig = useRef();
@@ -47,26 +47,26 @@ const Chain = ({ projects }) => {
 
     return (
         <group ref={rig} rotation={[0, 0, -0.35]}>
-            <Line ref={link} points={targets} color="#c9b8ff" lineWidth={1} transparent opacity={0} />
+            <Line ref={link} points={targets} color="#c9962b" lineWidth={1} transparent opacity={0} />
             {projects.map((p, i) => {
                 const win = /winner/i.test(p.name);
                 // Shade blue -> purple along the chain to echo the brand gradient.
                 const t = i / (projects.length - 1);
-                const base = new THREE.Color("#2a2f9e").lerp(new THREE.Color("#5e1f9e"), t);
-                const glow = new THREE.Color(ACCENT).lerp(new THREE.Color("#b44dff"), t);
+                const base = new THREE.Color("#0a1a3f").lerp(new THREE.Color("#1e40af"), t);
+                const glow = new THREE.Color("#1e3a8a").lerp(new THREE.Color("#3b5bdb"), t);
                 return (
                     <group key={p.name} ref={(el) => (blocks.current[i] = el)} scale={0}>
                         <RoundedBox args={[0.62, 0.62, 0.62]} radius={0.08} smoothness={3}>
                             <meshStandardMaterial
                                 color={win ? HOT : base}
                                 emissive={win ? HOT : glow}
-                                emissiveIntensity={win ? 0.6 : 0.25}
+                                emissiveIntensity={win ? 0.45 : 0.2}
                                 metalness={0.4}
                                 roughness={0.3}
                                 transparent
-                                opacity={0.9}
+                                opacity={0.95}
                             />
-                            <Edges color={win ? "#ffc2ea" : "#9aa6ff"} threshold={20} />
+                            <Edges color={win ? "#fff1b8" : "#e8b23a"} threshold={20} />
                         </RoundedBox>
                     </group>
                 );
@@ -80,7 +80,7 @@ const ChainScene = ({ projects }) => (
         <ambientLight intensity={0.5} />
         <directionalLight position={[4, 6, 5]} intensity={2} color="#ffffff" />
         <pointLight position={[-4, -2, 3]} intensity={30} color={ACCENT} />
-        <pointLight position={[4, -4, 2]} intensity={25} color="#b44dff" />
+        <pointLight position={[4, -4, 2]} intensity={25} color="#ffc83d" />
         <Chain projects={projects} />
     </Canvas>
 );
