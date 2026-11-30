@@ -22,3 +22,9 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 dist/
+
+# local secrets and notes
+.env
+CHAT_LOG.md
+.vercel
+.env*
