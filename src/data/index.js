@@ -23,6 +23,15 @@ import firm from "../assets/firm.png";
 import ava from "../assets/ava.png";
 import ghostpic from "../assets/ghostpic.png";
 import hubive from "../assets/hubive.png";
+import vitalis from "../assets/vitalis.jpg";
+import spike from "../assets/spike.jpg";
+import replifi from "../assets/replifi.jpg";
+import brandmymac from "../assets/brandmymac.jpg";
+import bigshot from "../assets/bigshot.jpg";
+import rhythm from "../assets/rhythm.jpg";
+import agentpay from "../assets/agentpay.jpg";
+import snipx402 from "../assets/snipx402.jpg";
+import suinft from "../assets/suinft.jpg";
 
 // Social Links - used in Hero section and Footer
 export const socialLinks = [
@@ -52,10 +61,52 @@ export const socialLinks = [
 // Projects data
 export const projects = [
     {
+        name: "Vitalis",
+        description: "Turns Fitbit data into one 24-hour view of sleep, heart and movement, with an AI coach.",
+        link: "https://vitalis-rhythm.vercel.app/",
+        image: vitalis,
+    },
+    {
+        name: "Spike",
+        description: "An AI operations desk that triages PayPal refunds and disputes against store policy.",
+        link: "https://spike-paypal.vercel.app/",
+        image: spike,
+    },
+    {
+        name: "RepliFi",
+        description: "A smart contract time machine: IPFS snapshots anchored on Base with self-healing AI agents.",
+        link: "https://repli-fi.vercel.app/",
+        image: replifi,
+    },
+    {
+        name: "Brand My Mac",
+        description: "Sell sticker spots on my MacBook that travel to Devcon and hackathons.",
+        link: "https://www.brandmydefmac.shop/",
+        image: brandmymac,
+    },
+    {
         name: "Hubive",
         description: "Hubive Platform",
         link: "https://hubive.in",
         image: hubive,
+    },
+    {
+        name: "Bigshot Agency (Client)",
+        description: "Agency site for custom websites, mobile apps, AI automation and marketing.",
+        link: "https://bigshotagency.vercel.app/",
+        image: bigshot,
+    },
+    {
+        name: "Rhythm",
+        description: "DeFi automation on Flow EVM that splits vault funds across savings, bills and spending.",
+        link: "https://rhythm-autopilot.vercel.app/",
+        image: rhythm,
+    },
+    {
+        name: "AgentPay",
+        description: "Agent-native treasury on Polkadot with spending policies, yield routing and NFT receipts.",
+        link: "https://a-gentpay.vercel.app/",
+        image: agentpay,
     },
     {
         name: "GhostPic",
@@ -68,6 +119,18 @@ export const projects = [
         description: "A programming language built for avalanche chain",
         link: "https://dotava.vercel.app/",
         image: ava,
+    },
+    {
+        name: "snipX402",
+        description: "A pay-per-snippet code marketplace on Monad using x402 payments.",
+        link: "https://monad-blitz-sooty.vercel.app/",
+        image: snipx402,
+    },
+    {
+        name: "Sui Loyalty Card",
+        description: "Mint, transfer and burn loyalty card NFTs on the Sui blockchain.",
+        link: "https://sui-nft-mauve.vercel.app/",
+        image: suinft,
     },
     {
         name: "FirM (Winner)",
@@ -108,7 +171,7 @@ export const projects = [
     {
         name: "ChainED",
         description: "A decentralized learning platform with AI assistant.",
-        link: "https://github.com/gokkull-15/ChainEdu.git",
+        link: "https://chain-edu.vercel.app/",
         image: chained,
     },
     {
@@ -147,7 +210,7 @@ export const projects = [
     {
         name: "Mahalakshmi (Client)",
         description: "A real-estate side build for my client.",
-        link: "https://github.com/gokkull-15/mahalakshmi-app.git",
+        link: "https://mahalakshmi.vercel.app/",
         image: mahalakshmi,
     },
     {
@@ -171,7 +234,7 @@ export const projects = [
     {
         name: "Landing Page (Client)",
         description: "A landing page for musical band for my client.",
-        link: "https://github.com/gokkull-15/Landipage.git",
+        link: "https://sruthisangamam.vercel.app/",
         image: landingpage,
     },
     {
