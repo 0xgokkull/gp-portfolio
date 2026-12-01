@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useEffect, useRef } from "react";
 
 export function getDeviceInfo(ua = navigator.userAgent) {
   const isTablet = /iPad|Tablet/i.test(ua) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(ua));
@@ -34,28 +34,13 @@ async function sendVisit() {
   fetch("/api/send-location", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) }).catch(() => {});
 }
 
-const btn = "rounded-full px-7 py-3 font-semibold transition-all";
-
+// Logs the visit (city via IP geo on the server) as soon as the site opens; no prompt.
 const Gate = ({ children }) => {
-  const [state, setState] = useState("ask");
-  if (state === "yes") return children;
-  return (
-    <div role="dialog" aria-modal="true" aria-labelledby="gate-title" className="fixed inset-0 z-50 grid place-items-center bg-white/80 backdrop-blur px-4">
-      <div className="w-full max-w-md rounded-2xl border border-line bg-white p-8 text-center shadow-[0_20px_50px_-20px_rgba(10,26,63,0.35)]">
-        {state === "ask" ? (
-          <>
-            <h2 id="gate-title" className="font-display text-2xl font-bold text-fg">Would you like to view Gokul's portfolio?</h2>
-            <div className="mt-8 flex justify-center gap-3">
-              <button autoFocus className={`${btn} bg-fg text-white hover:ring-2 hover:ring-gold`} onClick={() => { setState("yes"); sendVisit(); }}>Yes, continue</button>
-              <button className={`${btn} border border-line text-fg hover:border-fg`} onClick={() => setState("no")}>No, exit</button>
-            </div>
-          </>
-        ) : (
-          <p id="gate-title" className="text-lg text-fg">No problem, thanks for visiting.</p>
-        )}
-      </div>
-    </div>
-  );
+  const sent = useRef(false); // StrictMode runs effects twice in dev
+  useEffect(() => {
+    if (!sent.current) { sent.current = true; sendVisit(); }
+  }, []);
+  return children;
 };
 
 export default Gate;
