@@ -2,7 +2,6 @@ import { Github, Linkedin, Twitter } from "lucide-react";
 
 // Project images
 import blockinsure from "../assets/blockinsure.png";
-import medico from "../assets/medico.png";
 import devma from "../assets/devma.png";
 import mahalakshmi from "../assets/mahalakshmi.png";
 import billing from "../assets/billing.png";
@@ -32,6 +31,12 @@ import rhythm from "../assets/rhythm.jpg";
 import agentpay from "../assets/agentpay.jpg";
 import snipx402 from "../assets/snipx402.jpg";
 import suinft from "../assets/suinft.jpg";
+import hazri from "../assets/hazri.jpg";
+import redislite from "../assets/redislite.png";
+import chainspin from "../assets/chainspin.png";
+import lifitrade from "../assets/lifitrade.png";
+import jobfitai from "../assets/jobfitai.png";
+import mvpgen from "../assets/mvpgen.png";
 
 // Social Links - used in Hero section and Footer
 export const socialLinks = [
@@ -60,6 +65,12 @@ export const socialLinks = [
 
 // Projects data
 export const projects = [
+    {
+        name: "Hazri",
+        description: "A voice-only wage passbook for daily-wage workers. Speak your day in Hindi, Marathi or Bhojpuri.",
+        link: "https://hazri-passbook.vercel.app/",
+        image: hazri,
+    },
     {
         name: "Vitalis",
         description: "Turns Fitbit data into one 24-hour view of sleep, heart and movement, with an AI coach.",
@@ -133,6 +144,36 @@ export const projects = [
         image: suinft,
     },
     {
+        name: "Redis-lite",
+        description: "A Rust key-value database with RESP over TCP, concurrent clients, snapshots and backup/restore.",
+        link: "https://github.com/0xgokkull/Redis-lite",
+        image: redislite,
+    },
+    {
+        name: "ChainSpin",
+        description: "Deploys prototypes to Stellar, Monad and EVM chains in one transaction.",
+        link: "https://github.com/0xgokkull/ChainSpin",
+        image: chainspin,
+    },
+    {
+        name: "LIFI Trade",
+        description: "An AI agent that watches for trading opportunities and runs cross-chain strategies with LI.FI.",
+        link: "https://github.com/0xgokkull/LIFI_trade",
+        image: lifitrade,
+    },
+    {
+        name: "JobFit AI",
+        description: "Scores your resume, finds your skills, suggests fixes and recommends best-fit jobs.",
+        link: "https://github.com/0xgokkull/JobFit-AI",
+        image: jobfitai,
+    },
+    {
+        name: "MVP Gen",
+        description: "Turns an idea into an MVP plan and assigns weekly tasks across your developers.",
+        link: "https://github.com/0xgokkull/MVP-gen",
+        image: mvpgen,
+    },
+    {
         name: "FirM (Winner)",
         description: "A decentralized Fir management system with AI agent support",
         link: "https://devfolio.co/projects/aipowered-emergency-response-and-fir-management-3f74",
@@ -147,13 +188,13 @@ export const projects = [
     {
         name: "TNKun (Winner)",
         description: "A decentralized blockchain Auth with AI agent Support.",
-        link: "https://github.com/gokkull-15/advaya.git",
+        link: "https://github.com/0xgokkull/advaya",
         image: tnkun,
     },
     {
         name: "Arcadeblock (Top 25)",
         description: "A defi learning platform with AI agent Support.",
-        link: "https://github.com/gokkull-15/hack-hazards.git",
+        link: "https://github.com/0xgokkull/hack-hazards",
         image: arcadeblock,
     },
     {
@@ -177,27 +218,20 @@ export const projects = [
     {
         name: "BlockInsure",
         description: "A decentralized platform to apply for the insurance.",
-        link: "https://github.com/gokkull-15/Blockinsure-V1.git",
+        link: "https://github.com/0xgokkull/Blockinsure-V1",
         image: blockinsure,
     },
     {
         name: "DevMa (Winner)",
         description: "A decentalized platform that combines Devfolio and Luma.",
-        link: "https://github.com/gokkull-15/devma-v1.git",
+        link: "https://github.com/0xgokkull/devma-v1",
         image: devma,
-    },
-    {
-        name: "MediCO",
-        description:
-            "A platform to create interaction between the patient and doctor through onchain.",
-        link: "https://github.com/gokkull-15/medico-app.git",
-        image: medico,
     },
     {
         name: "ShopX",
         description:
             "A decentralized platform for buying and selling ebooks through onchain.",
-        link: "https://github.com/gokkull-15/shopx-app.git",
+        link: "https://github.com/0xgokkull/shopx-app",
         image: shopx,
     },
     {
@@ -216,19 +250,19 @@ export const projects = [
     {
         name: "Testimonial",
         description: "A website to get testimonials from my clients.",
-        link: "https://github.com/gokkull-15/testimonials-app.git",
+        link: "https://github.com/0xgokkull/testimonials-app",
         image: testimonial,
     },
     {
         name: "Imdb-next",
         description: "Cloned version of IMDB using nextjs.",
-        link: "https://github.com/gokkull-15/imdb-next.git",
+        link: "https://github.com/0xgokkull/imdb-next",
         image: imdb,
     },
     {
         name: "Wallet-connect",
         description: "A mini project to connect web3 wallet.",
-        link: "https://github.com/gokkull-15/wallet-connect.git",
+        link: "https://github.com/0xgokkull/wallet-connect",
         image: web3,
     },
     {
@@ -240,13 +274,13 @@ export const projects = [
     {
         name: "Qr code",
         description: "Mini project that generates qr code for the given links.",
-        link: "https://github.com/gokkull-15/Qr-code.git",
+        link: "https://github.com/0xgokkull/Qr-code",
         image: qr,
     },
     {
         name: "Billing System (Client)",
         description: "A fully functioning billing system for my client.",
-        link: "https://github.com/gokkull-15/billing-system-app.git",
+        link: "https://github.com/0xgokkull/billing-system-app",
         image: billing,
     },
 ];
