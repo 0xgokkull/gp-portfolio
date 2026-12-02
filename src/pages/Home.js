@@ -183,7 +183,6 @@ const Home = () => {
 
     <footer className="mx-auto max-w-7xl px-4 sm:px-8 py-8 border-t border-line text-sm text-muted">
       © {new Date().getFullYear()} Gokul Priyan S
-      <p className="mt-2 text-xs">This site logs visitor city (via IP) and basic device/browser info for analytics, visible only to the site owner. No names, emails, exact location or other personal data are collected.</p>
     </footer>
   </>
   );

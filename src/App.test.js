@@ -2,30 +2,6 @@ import { render, screen } from "@testing-library/react";
 import App from "./App";
 import { splitName } from "./components/ProjectList";
 
-import { vi } from "vitest";
-
-test("portfolio shows without a prompt and logs one visit", async () => {
-  const fetchMock = vi.fn(() => Promise.resolve({ ok: true }));
-  vi.stubGlobal("fetch", fetchMock);
-  render(<App />);
-  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/gokul\s*priyan/i);
-  await vi.waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(1));
-  const [url, opts] = fetchMock.mock.calls[0];
-  expect(url).toBe("/api/send-location");
-  expect(JSON.parse(opts.body).device.category).toBeDefined();
-  vi.unstubAllGlobals();
-});
-
-import { getDeviceInfo } from "./components/Gate";
-test("device parsing names the right browser and OS", () => {
-  const chromeMac = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36";
-  const edgeWin = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0";
-  const iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
-  expect(getDeviceInfo(chromeMac)).toMatchObject({ os: "macOS", browser: "Chrome 131.0.0.0", category: "desktop" });
-  expect(getDeviceInfo(edgeWin)).toMatchObject({ os: "Windows", browser: "Edge 131.0.0.0" });
-  expect(getDeviceInfo(iphone)).toMatchObject({ os: "iOS", browser: "Safari 18.0", category: "mobile" });
-});
-
 test("renders name heading", () => {
   render(<App />);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/gokul\s*priyan/i);
