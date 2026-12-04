@@ -12,7 +12,7 @@ import DevReel from "../components/DevReel";
 import { socialLinks, projects } from "../data";
 import resumePDF from "../assets/resume.pdf";
 
-const ChainScene = lazy(() => import("../components/ChainScene"));
+const StackGlobe = lazy(() => import("../components/StackGlobe"));
 const SilkBackground = lazy(() => import("../components/SilkBackground"));
 // Skip the 3D scene where WebGL is unavailable (old devices, jsdom tests).
 const hasWebGL = (() => {
@@ -94,7 +94,7 @@ const Home = () => {
       <section className="relative mx-auto grid min-h-[calc(100svh-88px)] max-w-7xl items-center px-4 sm:px-8 pb-16 md:grid-cols-[1.1fr_1fr]">
         {hasWebGL && (
           <div className="absolute inset-0 opacity-40 md:opacity-100 md:left-[45%]" aria-hidden>
-            <Suspense fallback={null}><ChainScene projects={projects} /></Suspense>
+            <Suspense fallback={null}><StackGlobe items={[...stack, ...tools]} /></Suspense>
           </div>
         )}
         <div className="relative z-10">
@@ -115,7 +115,7 @@ const Home = () => {
             <Social />
           </motion.div>
           <motion.p {...fade(1)} className="mt-14 text-sm text-muted">
-            {projects.length} projects shipped, {wins} hackathon wins. Each block in the chain is one of them.
+            {projects.length} projects shipped, {wins} hackathon wins.
           </motion.p>
         </div>
       </section>

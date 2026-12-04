@@ -27,3 +27,10 @@ test("coverflow wraps to the shortest side", () => {
   expect(ringOffset(1, 21, 22)).toBe(2);
 });
 
+
+import { spherePoints } from "./components/StackGlobe";
+test("stack globe spreads chips on the sphere surface", () => {
+  const pts = spherePoints(16, 2);
+  expect(pts).toHaveLength(16);
+  pts.forEach((p) => expect(Math.hypot(...p)).toBeCloseTo(2));
+});
