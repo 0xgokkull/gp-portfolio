@@ -32,6 +32,8 @@ import agentpay from "../assets/agentpay.jpg";
 import snipx402 from "../assets/snipx402.jpg";
 import suinft from "../assets/suinft.jpg";
 import hazri from "../assets/hazri.jpg";
+import nila from "../assets/nila.jpg";
+import mudiyum from "../assets/mudiyum.jpg";
 import redislite from "../assets/redislite.png";
 import chainspin from "../assets/chainspin.png";
 import lifitrade from "../assets/lifitrade.png";
@@ -65,6 +67,18 @@ export const socialLinks = [
 
 // Projects data
 export const projects = [
+    {
+        name: "Mudiyum",
+        description: "A new motivational wallpaper every morning, sized for your Mac, Windows PC, iPhone or Android. Visitors vote for the next quote.",
+        link: "https://mudiyum.vercel.app/",
+        image: mudiyum,
+    },
+    {
+        name: "Nila",
+        description: "A reverse-care companion in Tamil, Tanglish and English. Help a friend for five minutes and notice what you would tell yourself.",
+        link: "https://nila-moon.vercel.app/",
+        image: nila,
+    },
     {
         name: "Hazri",
         description: "A voice-only wage passbook for daily-wage workers. Speak your day in Hindi, Marathi or Bhojpuri.",
