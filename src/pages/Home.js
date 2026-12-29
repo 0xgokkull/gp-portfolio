@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect } from "react";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { Download, FileText } from "lucide-react";
 import { DiJavascript1, DiReact, DiMongodb, DiPython, DiGit } from "react-icons/di";
@@ -70,8 +70,27 @@ const useCursorVars = () => useEffect(() => {
   return () => window.removeEventListener("pointermove", onMove);
 }, []);
 
+const hostOf = (link) => { try { return new URL(link).hostname.replace(/^www\./, ""); } catch { return link; } };
+
+// Newer Vercel projects from /api/projects, placed ahead of the curated list.
+const useAllProjects = () => {
+  const [all, setAll] = useState(projects);
+  useEffect(() => {
+    fetch("/api/projects")
+      .then((r) => r.json())
+      .then((extra) => {
+        const known = new Set(projects.map((p) => hostOf(p.link)));
+        const fresh = (Array.isArray(extra) ? extra : []).filter((p) => !known.has(hostOf(p.link)));
+        if (fresh.length) setAll([...fresh, ...projects]);
+      })
+      .catch(() => {}); // no API (local dev) or it failed: keep the static list
+  }, []);
+  return all;
+};
+
 const Home = () => {
   useCursorVars();
+  const allProjects = useAllProjects();
   return (
   <>
     {hasWebGL && (
@@ -115,7 +134,7 @@ const Home = () => {
             <Social />
           </motion.div>
           <motion.p {...fade(1)} className="mt-14 text-sm text-muted">
-            {projects.length} projects shipped, {wins} hackathon wins.
+            {allProjects.length} projects shipped, {wins} hackathon wins.
           </motion.p>
         </div>
       </section>
@@ -130,7 +149,7 @@ const Home = () => {
       {/* Work */}
       <section id="work" className="mx-auto max-w-7xl px-4 sm:px-8 py-24">
         <h2 className="font-display text-4xl md:text-6xl font-bold text-fg mb-12">Selected work</h2>
-        <ProjectList projects={projects} />
+        <ProjectList projects={allProjects} />
       </section>
 
       {/* About */}
