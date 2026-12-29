@@ -34,3 +34,20 @@ test("stack globe spreads chips on the sphere surface", () => {
   expect(pts).toHaveLength(16);
   pts.forEach((p) => expect(Math.hypot(...p)).toBeCloseTo(2));
 });
+
+import { pickNew, parseMeta } from "../api/projects";
+test("api picks only new, ready projects with a clean alias", () => {
+  const prod = (alias, readyState = "READY") => ({ targets: { production: { readyState, alias } } });
+  const list = [
+    { name: "old", createdAt: 1, ...prod(["old.vercel.app"]) },
+    { name: "new", createdAt: 10, ...prod(["new-x-gokkull04s-projects.vercel.app", "new-git-main-a.vercel.app", "new.dev"]) },
+    { name: "broken", createdAt: 10, ...prod(["broken.vercel.app"], "ERROR") },
+    { name: "auto", createdAt: 10, ...prod(["auto-gokkull04s-projects.vercel.app"]) },
+  ];
+  expect(pickNew(list, 5)).toEqual([{ name: "new", createdAt: 10, host: "new.dev" }]);
+});
+
+test("api reads title, description and image from a page", () => {
+  const html = `<title>Nila | home</title><meta content="It&#x27;s &amp; calm" name="description"><meta property='og:image' content='/og.png'>`;
+  expect(parseMeta(html)).toEqual({ title: "Nila", description: "It's & calm", image: "/og.png" });
+});
